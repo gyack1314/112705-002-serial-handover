@@ -1,0 +1,276 @@
+{
+  "inventory": {
+    "buses": {
+      "a": [
+        "a1",
+        "a2",
+        "a-test"
+      ],
+      "b": [
+        "b1"
+      ]
+    },
+    "maintenance_ports": [
+      "a-test"
+    ],
+    "controller_slots": {
+      "load": "a1",
+      "position": "a2",
+      "extension": "b1"
+    },
+    "models": {
+      "old": {
+        "inplace_address": false,
+        "factor": 0.1
+      },
+      "new": {
+        "inplace_address": true,
+        "factor": 0.05
+      }
+    }
+  },
+  "events": [
+    [
+      0,
+      "bus-a",
+      "frame",
+      {
+        "port": "a1",
+        "addr": 4,
+        "serial": "load-A",
+        "model": "old",
+        "boot": "A7",
+        "seq": 80,
+        "count": 101,
+        "zero": "zA",
+        "good_crc": true
+      }
+    ],
+    [
+      0,
+      "bus-a",
+      "frame",
+      {
+        "port": "a2",
+        "addr": 7,
+        "serial": "pos-W",
+        "model": "old",
+        "boot": "W8",
+        "seq": 11,
+        "count": 102,
+        "zero": "zW",
+        "good_crc": true
+      }
+    ],
+    [
+      0,
+      "bus-b",
+      "frame",
+      {
+        "port": "b1",
+        "addr": 4,
+        "serial": "ext-7",
+        "model": "old",
+        "boot": "B1",
+        "seq": 2,
+        "count": 65,
+        "zero": "ze",
+        "good_crc": true
+      }
+    ],
+    [
+      1,
+      "maint",
+      "insert",
+      {
+        "port": "a-test",
+        "serial": "load-B",
+        "model": "new"
+      }
+    ],
+    [
+      2,
+      "bus-a",
+      "frame",
+      {
+        "port": "a-test",
+        "addr": 4,
+        "serial": "load-B",
+        "model": "new",
+        "boot": "B8",
+        "seq": 1,
+        "count": 206,
+        "good_crc": true
+      }
+    ],
+    [
+      3,
+      "bus-a",
+      "frame",
+      {
+        "addr": 4,
+        "good_crc": false,
+        "observed_ports": [
+          "a1",
+          "a-test"
+        ]
+      }
+    ],
+    [
+      4,
+      "console",
+      "read",
+      {
+        "slot": "load"
+      }
+    ],
+    [
+      4,
+      "console",
+      "zero_request",
+      {
+        "slot": "load",
+        "run": "trial-2"
+      }
+    ],
+    [
+      4,
+      "console",
+      "read",
+      {
+        "slot": "extension"
+      }
+    ],
+    [
+      5,
+      "maint",
+      "isolate",
+      {
+        "port": "a-test",
+        "state": "maintenance",
+        "proof": "sw7"
+      }
+    ],
+    [
+      6,
+      "maint",
+      "assign",
+      {
+        "port": "a-test",
+        "from": 4,
+        "to": 8,
+        "serial": "load-B",
+        "request": "r1"
+      }
+    ],
+    [
+      7,
+      "bus-a",
+      "disconnect",
+      {}
+    ],
+    [
+      8,
+      "maint",
+      "remove",
+      {
+        "port": "a1",
+        "serial": "load-A"
+      }
+    ],
+    [
+      8,
+      "maint",
+      "move",
+      {
+        "serial": "load-B",
+        "from": "a-test",
+        "to": "a1",
+        "observed": [
+          7,
+          8
+        ]
+      }
+    ],
+    [
+      9,
+      "bus-a",
+      "frame",
+      {
+        "port": "a1",
+        "addr": 4,
+        "serial": "load-B",
+        "model": "new",
+        "boot": "B9",
+        "seq": 1,
+        "count": 208,
+        "good_crc": true
+      }
+    ],
+    [
+      10,
+      "bus-a",
+      "assigned",
+      {
+        "serial": "load-B",
+        "boot": "B8",
+        "port": "a-test",
+        "addr": 8,
+        "request": "r1"
+      }
+    ],
+    [
+      11,
+      "bus-a",
+      "frame",
+      {
+        "port": "a1",
+        "addr": 4,
+        "serial": "load-B",
+        "model": "new",
+        "boot": "B9",
+        "seq": 2,
+        "count": 209,
+        "good_crc": true
+      }
+    ],
+    [
+      12,
+      "console",
+      "zero_request",
+      {
+        "slot": "load",
+        "run": "trial-3"
+      }
+    ],
+    [
+      13,
+      "bus-a",
+      "adopted_zero",
+      {
+        "port": "a1",
+        "addr": 4,
+        "serial": "load-B",
+        "boot": "B9",
+        "zero": "zB",
+        "effective_seq": 2,
+        "count": 209
+      }
+    ],
+    [
+      14,
+      "console",
+      "inspect",
+      {
+        "slots": [
+          "load",
+          "extension"
+        ],
+        "runs": [
+          "trial-2",
+          "trial-3"
+        ]
+      }
+    ]
+  ]
+}
